@@ -13,6 +13,10 @@ public class Predictor {
 		handleHumidity();
 	}
 	
+	public DailyWeather tommorrowWeather() {
+		return tommorow;
+	}
+	
 	private void handleRainyWeather()
 	{
 		if (today.getIsRainy()) {
