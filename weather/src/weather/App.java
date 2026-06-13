@@ -18,12 +18,13 @@ public class App {
 		System.out.println("Today is High Humidity(TRUE, FALSE)");
 		Boolean isHumidity = in.nextBoolean();
 
-		today.setIsHighHumidity(isCold);
+		today.setIsCold(isCold);
 		today.setIsRainy(isRainy);
 		today.setIsHighHumidity(isHumidity);
 		today.setIsWindy(isWindy);
 
 		Predictor predictor = new Predictor(today);
+		System.out.println(predictor.tommorrowWeather());
 	}
 
 }
