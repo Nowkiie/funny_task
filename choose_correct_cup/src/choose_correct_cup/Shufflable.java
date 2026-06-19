@@ -5,6 +5,7 @@ import java.util.List;
 
 public interface Shufflable {
 	public default void shuffle(List<Cup> objects) {
+		System.out.println("Change places");
 		Collections.shuffle(objects);
 	}
 }
