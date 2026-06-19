@@ -42,8 +42,19 @@ public class MadHatter implements Shufflable, Calculatable {
 			return beverage;
 		};
 
+		Boolean thereIsCoffee = false;
 		for (int i = 0; i < cupsCount; i++) {
-			cups.add(new Cup(chooseBeverages.get()));
+			Beverages choosenBeverages = chooseBeverages.get();
+			if (choosenBeverages == Beverages.coffee) 
+				thereIsCoffee = true;
+			if (!thereIsCoffee && i == cupsCount-1) {
+				cups.add(new Cup(Beverages.coffee));
+			}
+			else
+			{
+				cups.add(new Cup(choosenBeverages));
+			}
+			
 		}
 	}
 
