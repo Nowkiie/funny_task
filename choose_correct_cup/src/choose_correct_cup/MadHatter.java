@@ -12,9 +12,9 @@ import choose_correct_cup.Beverages;
 public class MadHatter implements Shufflable, Calculatable {
 
 	public MadHatter(int cupsCount) {
-		cups = new ArrayList<Cup>(cupsCount);
+		cups = new ArrayList<Cup>();
 		stat = new Stats();
-		initCups();
+		initCups(cupsCount);
 	}
 
 	public Boolean checkAnswer(int numberCup) {
@@ -32,7 +32,7 @@ public class MadHatter implements Shufflable, Calculatable {
 		return result;
 	}
 
-	private void initCups() {
+	private void initCups(int cupsCount) {
 
 		Supplier<Beverages> chooseBeverages = () -> {
 			Random random = new Random();
@@ -41,8 +41,8 @@ public class MadHatter implements Shufflable, Calculatable {
 			return beverage;
 		};
 
-		for (int i = 0; i < cups.size(); i++) {
-		    cups.set(i, new Cup(chooseBeverages.get()));
+		for (int i = 0; i < cupsCount; i++) {
+		    cups.add(new Cup(chooseBeverages.get()));
 		}
 	}
 
