@@ -1,15 +1,24 @@
 package producer_consumer;
 
+import producer_consumer.SharedBuffer;
+
 public class Consumer extends Thread {
+	
+	public Consumer(SharedBuffer buffer) {
+		this.buffer = buffer;
+	}
+	
 	public void run() {
 		try {
 			while (true) {
-				System.out.println("Consumer is working");
-				Thread.sleep(500);
+				buffer.consume();
+				Thread.sleep(300);
 			}
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
+	
+	private SharedBuffer buffer;
 }
