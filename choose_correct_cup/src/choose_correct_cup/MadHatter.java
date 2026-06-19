@@ -2,15 +2,19 @@ package choose_correct_cup;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+import java.util.function.Supplier;
 
 import choose_correct_cup.Shufflable;
 import choose_correct_cup.Cup;
+import choose_correct_cup.Beverages;
 
 public class MadHatter implements Shufflable, Calculatable {
 
 	public MadHatter(int cupsCount) {
 		cups = new ArrayList<Cup>(cupsCount);
 		stat = new Stats();
+		initCups();
 	}
 
 	public Boolean checkAnswer(int numberCup) {
@@ -27,10 +31,19 @@ public class MadHatter implements Shufflable, Calculatable {
 		updateStatistic(result, stat);
 		return result;
 	}
-	
 
 	private void initCups() {
-		// todo create cups with different type of beverage and set to list
+
+		Supplier<Beverages> chooseBeverages = () -> {
+			Random random = new Random();
+			int numberBeverage = random.nextInt(1, 3);
+			Beverages beverage = Beverages.values()[numberBeverage];
+			return beverage;
+		};
+
+		for (int i = 0; i < cups.size(); i++) {
+		    cups.set(i, new Cup(chooseBeverages.get()));
+		}
 	}
 
 	private List<Cup> cups;
