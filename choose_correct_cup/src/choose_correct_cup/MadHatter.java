@@ -27,6 +27,7 @@ public class MadHatter implements Shufflable, Calculatable {
 			System.out.println("Yes, you're right");
 			result = Boolean.FALSE;
 		}
+		sayAnswer();
 		shuffle(cups);
 		updateStatistic(result, stat);
 		return result;
@@ -42,8 +43,14 @@ public class MadHatter implements Shufflable, Calculatable {
 		};
 
 		for (int i = 0; i < cupsCount; i++) {
-		    cups.add(new Cup(chooseBeverages.get()));
+			cups.add(new Cup(chooseBeverages.get()));
 		}
+	}
+
+	private void sayAnswer() {
+		cups.forEach((Cup cup) -> {
+			System.out.println(cup.getBeverage());
+		});
 	}
 
 	private List<Cup> cups;
