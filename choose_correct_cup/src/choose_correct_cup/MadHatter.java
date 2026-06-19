@@ -21,10 +21,10 @@ public class MadHatter implements Shufflable, Calculatable {
 		int recalulateNumber = numberCup - 1;
 		Boolean result;
 		if (cups.get(recalulateNumber).getBeverage() == Beverages.coffee) {
-			System.out.println("Yes, you're right");
+			System.out.println("О нет, ты угадала");
 			result = Boolean.TRUE;
 		} else {
-			System.out.println("Yes, you're right");
+			System.out.println("Ошибка, ошибка, ошибка");
 			result = Boolean.FALSE;
 		}
 		sayAnswer();
