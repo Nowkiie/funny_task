@@ -8,7 +8,9 @@ public class Main {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		String sentence = "Every Breath You Take";
-		Map<Character, Long> letterCounts = sentence.chars().mapToObj(c -> (char) c)
+		Map<Character, Long> letterCounts = sentence.chars()
+				.mapToObj(c -> (char) c)
+				.filter(c -> Character.isLetter(c))
 				.collect(Collectors.groupingBy(c -> c, Collectors.counting()));
 
 		letterCounts.forEach((key, value) -> System.out.println("'" + key + ":" + value + "'"));
