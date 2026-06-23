@@ -11,7 +11,7 @@ public class Main {
 		Map<Character, Long> letterCounts = sentence.chars()
 				.mapToObj(c -> (char) c)
 				.filter(c -> Character.isLetter(c))
-				.collect(Collectors.groupingBy(c -> c, Collectors.counting()));
+				.collect(Collectors.groupingBy(c -> Character.toLowerCase(c), Collectors.counting()));
 
 		letterCounts.forEach((key, value) -> System.out.println("'" + key + ":" + value + "'"));
 	}
