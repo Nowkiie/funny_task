@@ -10,6 +10,7 @@ import check_shedule.PartDay;
 public class Handler {
 	Handler(){
 		schedule = new EnumMap<>(PartDay.class);	
+		makeShedule();
 	}
 	
 	public void checkSchedule(LocalTime timeNow) {
